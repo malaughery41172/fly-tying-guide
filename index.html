@@ -19,10 +19,10 @@
   .topbar select:focus{border-color:var(--gold)}
   .topbar select option{background:var(--card);color:var(--text)}
   .topbar-search{position:relative}
-  .topbar-search input{padding:8px 12px 8px 32px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.88em;outline:none;width:200px}
+  .topbar-search input{padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.88em;outline:none;width:200px}
   .topbar-search input:focus{border-color:var(--gold);width:260px}
   .topbar-search input::placeholder{color:var(--muted)}
-  .topbar-search::before{content:'\U0001f50d';position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:.75em;pointer-events:none}
+  
   .topbar .back-btn{padding:6px 14px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;font-size:.85em;display:none;transition:all .2s}
   .topbar .back-btn:hover{border-color:var(--gold);color:var(--text)}
 
@@ -3867,29 +3867,16 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 
 // Share function
 function shareApp() {
-  const shareText = "🪝 Fly Tying Guide — 150 patterns with step-by-step instructions, materials, tools & video tutorials!
-
-" +
-    APP_URL + "
-
-" +
-    "📱 To add to your phone home screen:
-" +
-    "iPhone: Open in Safari → tap Share (square with arrow) → Add to Home Screen
-" +
-    "Android: Open in Chrome → tap ⋮ menu → Add to Home Screen (or Install App)";
-
+  var t = "Fly Tying Guide - 150 patterns with instructions, materials, tools and video tutorials!" + "\n\n" + APP_URL + "\n\n" + "To install on your phone home screen:\n" + "iPhone: Open in Safari, tap Share (square with arrow), then Add to Home Screen\n" + "Android: Open in Chrome, tap the 3-dot menu, then Add to Home Screen or Install App";
   if (navigator.share) {
-    navigator.share({ title: 'Fly Tying Guide', text: shareText, url: APP_URL }).catch(() => {});
+    navigator.share({ title: "Fly Tying Guide", text: t, url: APP_URL });
   } else {
-    // Fallback: copy to clipboard
-    navigator.clipboard.writeText(shareText).then(() => {
-      alert('Share link copied to clipboard!');
-    }).catch(() => {
-      prompt('Copy this link to share:', APP_URL);
-    });
+    navigator.clipboard.writeText(t).then(function() { alert("Share link copied!"); });
   }
 }
+
+
+
 
 // Auto-update check
 function checkUpdate() {
